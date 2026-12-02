@@ -1,0 +1,12 @@
+{
+  "name": "Gumbara Loka - Petualangan Basa Sunda",
+  "short_name": "Gumbara Loka",
+  "description": "Media pembelajaran gamifikasi Basa Sunda Kelas VIII (Guguritan Sunda - Simpay Pangajaran 3).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6faf4",
+  "theme_color": "#215735",
+  "icons": [
+    { "src": "./assets/branding/logo-gumbara-loka.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

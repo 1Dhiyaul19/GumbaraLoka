@@ -1,0 +1,44 @@
+PANDUAN MENGAKTIFKAN GUMBARA LOKA ONLINE MULTI-PERANGKAT (HP, TABLET, LAPTOP)
+=============================================================================
+
+Dengan mengikuti 2 langkah gratis ini (sekitar 5 menit), Gumbara Loka akan:
+- Dapat diakses lewat tautan internet dari HP, Tablet, maupun Laptop siapa saja.
+- Menampilkan pemain lain dari perangkat berbeda secara nyata di Liga Gumbara Loka.
+- Memungkinkan akun login lintas perangkat (daftar di HP, lanjut di laptop).
+- Memungkinkan Developer/Guru memantau progres SEMUA siswa dari berbagai perangkat,
+  mencetak Rekap Raport A4 seluruh kelas, dan membantu Lupa Kata Sandi secara online.
+
+-----------------------------------------------------------------------------
+LANGKAH 1: BUAT DATABASE CLOUD GRATIS DI SUPABASE (3 MENIT)
+-----------------------------------------------------------------------------
+1. Buka https://supabase.com lalu daftar/masuk gratis (bisa pakai akun Google/GitHub).
+2. Klik "New Project", beri nama proyek "gumbara-loka", pilih Region Singapore, lalu klik Create.
+3. Setelah proyek aktif, buka menu kiri: "SQL Editor" -> klik "New Query".
+4. Buka file "supabase-setup.sql" yang ada di folder ini, salin seluruh isinya, tempel ke SQL Editor, lalu klik "RUN".
+5. Buka menu kiri: "Project Settings" (ikon roda gigi) -> "API".
+6. Salin 2 nilai ini:
+   - Project URL  (contoh: https://abcdefghijk.supabase.co)
+   - anon public key (teks panjang yang diawali eyJ...)
+7. Buka file "js/cloud-config.js" di folder ini menggunakan Notepad, lalu tempelkan kedua nilai tersebut:
+   window.GL_CLOUD_CONFIG = {
+     supabaseUrl: 'https://abcdefghijk.supabase.co',
+     supabaseAnonKey: 'eyJ...'
+   };
+   Simpan file tersebut!
+
+-----------------------------------------------------------------------------
+LANGKAH 2: PUBLIKASIKAN KE INTERNET GRATIS (1 MENIT)
+-----------------------------------------------------------------------------
+CARA TERCEPAT - NETLIFY DROP:
+1. Buka https://app.netlify.com/drop di browser.
+2. Tarik (drag & drop) folder "GumbaraLoka_Integrated_Revisi5" (yang sudah diisi cloud-config.js) ke halaman tersebut.
+3. Selesai! Kamu langsung mendapat link https://...netlify.app yang bisa langsung dibagikan ke grup WhatsApp kelas!
+
+ALTERNATIF - GITHUB PAGES:
+1. Buat repositori publik baru di https://github.com lalu unggah seluruh isi folder "GumbaraLoka_Integrated_Revisi5".
+2. Buka Settings -> Pages -> Branch: main -> Folder: / (root) -> Save.
+3. Tautan aktif di https://<username>.github.io/<nama-repo>/
+
+TIPS PENGUJIAN:
+- Kamu juga bisa mengetes koneksi langsung dari Panel Developer -> kartu "Koneksi Cloud Online (Supabase)" -> klik "Uji Koneksi Cloud".
+- Saat koneksi cloud aktif, catatan prototipe lokal di halaman login otomatis berubah menjadi status "Mode Online Aktif".
